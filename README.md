@@ -1,70 +1,203 @@
-# Getting Started with Create React App
+# Little Lemon Restaurant - Table Booking System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive React web application for booking tables at the Little Lemon Mediterranean restaurant. Built with React, featuring form validation, accessibility compliance, and a professional UI/UX design.
 
-## Available Scripts
+##  Features
 
-In the project directory, you can run:
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+- **Form Validation**: Real-time validation for all input fields
+- **Error Handling**: Clear, user-friendly error messages for validation failures
+- **Accessibility**: Full WCAG 2.1 compliance with proper ARIA attributes
+- **Professional UI**: Modern design using CSS Modules for styling
+- **Booking Confirmation**: Confirmation page showing all reservation details
+- **Unit Tests**: Comprehensive test suite with React Testing Library
 
-### `npm start`
+##  Booking Form Fields
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Required Fields (*)
+- **First Name** - Guest's first name
+- **Last Name** - Guest's last name
+- **Email** - Valid email address for confirmation
+- **Phone** - 10-digit phone number
+- **Date** - Reservation date (must be future date)
+- **Time** - Reservation time in 24-hour format
+- **Number of Guests** - Select 1-10 guests
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Optional Fields
+- **Occasion** - Special occasion (Birthday, Anniversary, Business Meeting, Casual Dinner)
+- **Special Requests** - Dietary restrictions or special preferences
 
-### `npm test`
+##  Form Validation Rules
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Field | Rule |
+|-------|------|
+| First Name | Required, non-empty |
+| Last Name | Required, non-empty |
+| Email | Required, valid email format |
+| Phone | Required, minimum 10 digits |
+| Date | Required, must be future date |
+| Time | Required, valid time format |
+| Guests | Required, 1-10 guests |
+| Occasion | Optional |
+| Special Requests | Optional |
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js (v14 or higher)
+- npm (v6 or higher)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Clone the repository**
+```bash
+git clone https://github.com/YOUR_USERNAME/little-lemon-booking.git
+cd little-lemon-booking
+```
 
-### `npm run eject`
+2. **Install dependencies**
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. **Start the development server**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The application will open at `http://localhost:3000`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+##  Running Tests
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Execute the test suite:
 
-## Learn More
+```bash
+npm test
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Run tests in watch mode:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm test -- --watch
+```
 
-### Code Splitting
+Generate coverage report:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm test -- --coverage
+```
 
-### Analyzing the Bundle Size
+## Project Structure
+little-lemon-booking/
+├── public/
+│ └── index.html
+├── src/
+│ ├── components/
+│ │ ├── Header.js
+│ │ ├── Header.module.css
+│ │ ├── BookingForm.js
+│ │ ├── BookingForm.module.css
+│ │ ├── BookingForm.test.js
+│ │ ├── BookingConfirmation.js
+│ │ └── BookingConfirmation.module.css
+│ ├── App.js
+│ ├── App.css
+│ └── index.js
+├── package.json
+├── README.md
+└── .gitignore
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+##  Design Features
 
-### Making a Progressive Web App
+- **Color Scheme**: Professional green palette (#495E57)
+- **Typography**: Clean, readable fonts with proper hierarchy
+- **Spacing**: Consistent padding and margins for visual balance
+- **Feedback**: Visual feedback on form interactions
+- **Animation**: Smooth transitions and animations for user engagement
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+##  Accessibility Features
 
-### Advanced Configuration
+- Proper semantic HTML structure
+- ARIA labels and descriptions for form fields
+- Error announcements with aria-describedby
+- Keyboard navigation support
+- Color contrast compliant with WCAG 2.1 AA standards
+- Responsive design for various screen sizes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## User Flow
 
-### Deployment
+1. User navigates to the booking page
+2. User fills in the reservation details
+3. Form validates input in real-time
+4. User submits the form
+5. Confirmation page displays reservation summary
+6. User can make another reservation or navigate back
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+##  Responsive Breakpoints
 
-### `npm run build` fails to minify
+- **Desktop**: 1200px and above
+- **Tablet**: 768px to 1199px
+- **Mobile**: Below 768px
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+##  Component Architecture
+
+### App Component
+- Main component managing state
+- Handles form submission and confirmation display
+- Routes between booking form and confirmation
+
+### Header Component
+- Navigation bar with branding
+- Links to different sections (Home, About, Menu, Booking)
+- Responsive navigation
+
+### BookingForm Component
+- Form with all input fields
+- Real-time validation
+- Error state management
+- Accessibility features
+
+### BookingConfirmation Component
+- Displays booking details
+- Formatted date and time display
+- Option to make another reservation
+
+##  Technologies Used
+
+- **React** - UI library
+- **CSS Modules** - Component-scoped styling
+- **Jest** - Testing framework
+- **React Testing Library** - Component testing utilities
+
+## Testing
+
+The project includes comprehensive unit tests covering:
+- Form rendering
+- Field validation
+- Error handling
+- Form submission
+- Accessibility attributes
+- Error clearing on input change
+
+All tests use React Testing Library best practices and focus on user interactions rather than implementation details.
+
+##  License
+
+This project is created as a capstone project for Meta Front-End Developer Professional Certificate.
+
+## Author
+
+Created by: Tanisha Majumder
+
+## Contributing
+
+This is a capstone project. Feel free to fork and modify for your own learning purposes.
+
+##  Support
+
+For issues or questions, please refer to the course materials or create an issue in the repository.
+
+---
+
+**Version**: 1.0.0  
+**Last Updated**: 2024

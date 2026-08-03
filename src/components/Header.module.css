@@ -1,0 +1,73 @@
+.header {
+  background: linear-gradient(135deg, #495E57 0%, #3d4a43 100%);
+  color: white;
+  padding: 20px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  flex: 1;
+  min-width: 250px;
+}
+
+.logo h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.logo p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+  font-size: 16px;
+}
+
+.nav a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .container {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .logo {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav a {
+    font-size: 14px;
+  }
+}
